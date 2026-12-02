@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
   Compass,
@@ -83,7 +83,10 @@ export default function HomePage() {
 
   const activeBiome =
     BIOMES.find((b) => b.id === activeBiomeId) ?? BIOMES[0];
-  const biomeAnimals = ANIMALS.filter((a) => a.biomeId === activeBiome.id);
+  const biomeAnimals = useMemo(
+    () => ANIMALS.filter((a) => a.biomeId === activeBiome.id),
+    [activeBiome.id]
+  );
 
   // Stop bedtime tour if Sleepy Safari is turned off
   useEffect(() => {

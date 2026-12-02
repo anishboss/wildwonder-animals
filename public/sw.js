@@ -1,7 +1,15 @@
-const CACHE_NAME = "wildwonder-v2";
+const CACHE_NAME = "wildwonder-v3";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icon.svg"];
 
+const isLocalhost =
+  self.location.hostname === "localhost" ||
+  self.location.hostname === "127.0.0.1";
+
 self.addEventListener("install", (event) => {
+  if (isLocalhost) {
+    self.skipWaiting();
+    return;
+  }
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
   );
@@ -9,6 +17,16 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  if (isLocalhost) {
+    event.waitUntil(
+      caches
+        .keys()
+        .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+        .then(() => self.registration.unregister())
+    );
+    return;
+  }
+
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
@@ -22,7 +40,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  if (isLocalhost || event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
   if (
@@ -32,7 +50,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for page navigations so HTML always matches current chunks
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
@@ -45,7 +62,9 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request).then((c) => c || caches.match("/")))
+        .catch(() =>
+          caches.match(event.request).then((c) => c || caches.match("/"))
+        )
     );
     return;
   }
