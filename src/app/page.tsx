@@ -22,6 +22,7 @@ import { PassportModal } from "@/components/PassportModal";
 import { ParentalGateModal } from "@/components/ParentalGateModal";
 import { QuizModal } from "@/components/QuizModal";
 import { SearchModal } from "@/components/SearchModal";
+import { speakText, stopSpeaking } from "@/lib/soundEngine";
 
 const STORAGE_KEY = "wildwonder_progress_v1";
 
@@ -37,6 +38,8 @@ export default function HomePage() {
   const [quizOpen, setQuizOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [questBiomeIdx, setQuestBiomeIdx] = useState(0);
+  const [tourPlaying, setTourPlaying] = useState(false);
+  const [tourIndex, setTourIndex] = useState(0);
 
   useEffect(() => {
     setQuestBiomeIdx(new Date().getDate() % BIOMES.length);
@@ -78,6 +81,39 @@ export default function HomePage() {
   const activeBiome =
     BIOMES.find((b) => b.id === activeBiomeId) ?? BIOMES[0];
   const biomeAnimals = ANIMALS.filter((a) => a.biomeId === activeBiome.id);
+
+  // Stop bedtime tour if Sleepy Safari is turned off
+  useEffect(() => {
+    if (!sleepyMode && tourPlaying) {
+      setTourPlaying(false);
+      stopSpeaking();
+    }
+  }, [sleepyMode, tourPlaying]);
+
+  // Auto-advance Sleepy Safari Bedtime Story Tour
+  useEffect(() => {
+    if (!tourPlaying || !sleepyMode) return;
+    const current = biomeAnimals[tourIndex % biomeAnimals.length];
+    if (!current) return;
+
+    speakText(`${current.name}. ${current.bedtimeStory}`, {
+      calm: true,
+      muted,
+    });
+
+    const timer = setTimeout(() => {
+      if (tourIndex + 1 >= biomeAnimals.length) {
+        setTourPlaying(false);
+        setTourIndex(0);
+      } else {
+        setTourIndex((i) => i + 1);
+      }
+    }, 9500);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [tourPlaying, tourIndex, sleepyMode, muted, biomeAnimals]);
 
   const handleSelectAnimal = (animal: Animal) => {
     setSelectedAnimal(animal);
@@ -323,11 +359,35 @@ export default function HomePage() {
             <Sparkles className="w-5 h-5 text-amber-500 shrink-0" />
             <p className="text-sm font-bold">
               {sleepyMode
-                ? "Sleepy Safari is on! Tap any animal for a calm bedtime story."
+                ? tourPlaying
+                  ? `Reading bedtime story: ${
+                      biomeAnimals[tourIndex % biomeAnimals.length]?.name ?? ""
+                    }...`
+                  : "Sleepy Safari is on! Tap any animal or start the Bedtime Tour."
                 : "Tap an animal in the scene to hear its sound, compare its size, and feed it!"}
             </p>
           </div>
           <div className="flex items-center gap-2">
+            {sleepyMode && (
+              <button
+                onClick={() => {
+                  if (tourPlaying) {
+                    setTourPlaying(false);
+                    stopSpeaking();
+                  } else {
+                    setTourIndex(0);
+                    setTourPlaying(true);
+                  }
+                }}
+                className={`rounded-2xl px-3.5 py-2 text-xs font-black shadow-sm transition cursor-pointer ${
+                  tourPlaying
+                    ? "bg-rose-500 hover:bg-rose-600 text-white"
+                    : "bg-indigo-500 hover:bg-indigo-600 text-white"
+                }`}
+              >
+                {tourPlaying ? "⏹ Stop Tour" : "🌙 Bedtime Tour"}
+              </button>
+            )}
             {biomeAnimals.map((animal) => (
               <button
                 key={animal.id}

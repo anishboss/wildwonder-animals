@@ -42,6 +42,7 @@ This document tracks every feature currently live in **WildWonder**.
 ## 5. Sleepy Safari Bedtime Mode (`src/app/page.tsx`, `BiomeExplorer.tsx`, `AnimalModal.tsx`)
 - Toggles the entire UI into a calm, warm indigo night palette with twinkling stars.
 - Replaces daytime facts with gentle 1–2 sentence **bedtime stories** and slower, softer voice narration.
+- **Bedtime Tour:** One-tap button in Sleepy Safari mode that automatically reads through each animal's bedtime story in the current biome.
 
 ---
 
