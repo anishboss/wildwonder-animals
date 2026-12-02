@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import {
   BookOpen,
+  Dices,
+  HelpCircle,
   Moon,
   ShieldCheck,
   Sparkles,
@@ -15,6 +17,7 @@ import { BiomeExplorer } from "@/components/BiomeExplorer";
 import { AnimalModal } from "@/components/AnimalModal";
 import { PassportModal } from "@/components/PassportModal";
 import { ParentalGateModal } from "@/components/ParentalGateModal";
+import { QuizModal } from "@/components/QuizModal";
 
 const STORAGE_KEY = "wildwonder_progress_v1";
 
@@ -27,6 +30,7 @@ export default function HomePage() {
   const [muted, setMuted] = useState(false);
   const [passportOpen, setPassportOpen] = useState(false);
   const [parentGateOpen, setParentGateOpen] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
 
   // Load saved Explorer Passport progress
   useEffect(() => {
@@ -83,6 +87,20 @@ export default function HomePage() {
     setFedIds([]);
   };
 
+  const handleSurpriseMe = () => {
+    const undiscovered = ANIMALS.filter((a) => !discoveredIds.includes(a.id));
+    const pool = undiscovered.length > 0 ? undiscovered : ANIMALS;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    setActiveBiomeId(pick.biomeId);
+    handleSelectAnimal(pick);
+  };
+
+  const handleDiscoverFromQuiz = (animalId: string) => {
+    setDiscoveredIds((prev) =>
+      prev.includes(animalId) ? prev : [...prev, animalId]
+    );
+  };
+
   return (
     <div
       className={`min-h-screen transition-colors duration-700 ${
@@ -113,6 +131,22 @@ export default function HomePage() {
 
         {/* Action Pills */}
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={handleSurpriseMe}
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
+          >
+            <Dices className="w-4 h-4" />
+            Surprise Me!
+          </button>
+
+          <button
+            onClick={() => setQuizOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-violet-500 hover:bg-violet-600 text-white px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
+          >
+            <HelpCircle className="w-4 h-4" />
+            Sound Quiz
+          </button>
+
           <button
             onClick={() => setPassportOpen(true)}
             className="inline-flex items-center gap-1.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
@@ -269,6 +303,13 @@ export default function HomePage() {
         onToggleMute={() => setMuted((prev) => !prev)}
         onResetProgress={handleResetProgress}
         onClose={() => setParentGateOpen(false)}
+      />
+
+      <QuizModal
+        open={quizOpen}
+        muted={muted}
+        onClose={() => setQuizOpen(false)}
+        onDiscoverAnimal={handleDiscoverFromQuiz}
       />
     </div>
   );

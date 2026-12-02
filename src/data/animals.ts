@@ -1,4 +1,10 @@
-export type BiomeId = "savanna" | "ocean" | "rainforest" | "arctic";
+export type BiomeId =
+  | "savanna"
+  | "ocean"
+  | "rainforest"
+  | "arctic"
+  | "farm"
+  | "dino";
 
 export type SoundProfile =
   | "roar"
@@ -94,6 +100,26 @@ export const BIOMES: Biome[] = [
     nightGradient: "from-slate-950 via-indigo-950 to-cyan-950",
     pillColor: "bg-indigo-500 text-white",
     ambientEmojis: ["❄️", "🧊", "✨", "🌬️"],
+  },
+  {
+    id: "farm",
+    name: "Cozy Farm",
+    emoji: "🐄",
+    subtitle: "Red barns & friendly barnyard pals",
+    dayGradient: "from-lime-200 via-yellow-100 to-amber-200",
+    nightGradient: "from-slate-950 via-emerald-950 to-indigo-950",
+    pillColor: "bg-rose-500 text-white",
+    ambientEmojis: ["🚜", "🌾", "🌻", "🏡"],
+  },
+  {
+    id: "dino",
+    name: "Dino Valley",
+    emoji: "🦖",
+    subtitle: "Prehistoric volcanoes & giant dinos",
+    dayGradient: "from-orange-200 via-amber-100 to-lime-200",
+    nightGradient: "from-stone-950 via-orange-950 to-slate-950",
+    pillColor: "bg-orange-600 text-white",
+    ambientEmojis: ["🌋", "🦕", "🌿", "🦴"],
   },
 ];
 
@@ -600,5 +626,383 @@ export const ANIMALS: Animal[] = [
     cardBg: "bg-cyan-50",
     accentColor: "text-cyan-700",
     hideSpot: { label: "Ice Floe", emoji: "🫧", top: "62%", left: "66%" },
+  },
+
+  // EXTRA ANIMALS IN EXISTING BIOMES
+  {
+    id: "zebra",
+    name: "Ziggy the Zebra",
+    emoji: "🦓",
+    biomeId: "savanna",
+    tagline: "Striped Sprinter of the Plains",
+    soundText: "BARK-WHINNY!",
+    soundProfile: "squeak",
+    narrationFact:
+      "No two zebras have the exact same stripes—their black-and-white patterns are as unique as your fingerprints!",
+    compareToMe: {
+      title: "Dazzle Stripes",
+      comparison: "Confuses hungry lions when running in a herd!",
+      icon: "🦓",
+      fillPercent: 86,
+    },
+    diet: {
+      favoriteFood: "Fresh Grass",
+      favoriteEmoji: "🌾",
+      wrongFoods: [
+        { name: "Burger", emoji: "🍔" },
+        { name: "Ice Cream", emoji: "🍦" },
+      ],
+      happyReaction: "Neigh! Stripe-tastic!",
+    },
+    bedtimeStory:
+      "Ziggy stands shoulder-to-shoulder with his zebra family under the starry savanna sky so everyone feels safe and cozy.",
+    cardBg: "bg-stone-50",
+    accentColor: "text-stone-700",
+    hideSpot: { label: "Savanna Path", emoji: "🌿", top: "42%", left: "44%" },
+  },
+  {
+    id: "turtle",
+    name: "Shelly Sea Turtle",
+    emoji: "🐢",
+    biomeId: "ocean",
+    tagline: "Gentle Ocean Glider",
+    soundText: "SPLASH-SWISH!",
+    soundProfile: "splash",
+    narrationFact:
+      "Sea turtles can travel thousands of miles across the ocean and always find their way back to the exact beach where they were born!",
+    compareToMe: {
+      title: "Built-in GPS",
+      comparison: "Navigates whole oceans without a map!",
+      icon: "🧭",
+      fillPercent: 91,
+    },
+    diet: {
+      favoriteFood: "Sea Grass",
+      favoriteEmoji: "🥬",
+      wrongFoods: [
+        { name: "Pizza", emoji: "🍕" },
+        { name: "Donut", emoji: "🍩" },
+      ],
+      happyReaction: "Swish! Crunchy ocean greens!",
+    },
+    bedtimeStory:
+      "Shelly tucks gently beneath a quiet coral ledge and can hold her breath for hours while dreaming in the deep blue.",
+    cardBg: "bg-teal-50",
+    accentColor: "text-teal-700",
+    hideSpot: { label: "Coral Garden", emoji: "🪸", top: "42%", left: "44%" },
+  },
+  {
+    id: "monkey",
+    name: "Milo the Monkey",
+    emoji: "🐒",
+    biomeId: "rainforest",
+    tagline: "Tail-Swinging Tree Acrobat",
+    soundText: "OOH-OOH-AAH!",
+    soundProfile: "chirp",
+    narrationFact:
+      "Spider monkeys have a super-strong tail that works like a fifth hand! They can hang upside down from a branch just by their tail.",
+    compareToMe: {
+      title: "Fifth Hand",
+      comparison: "Tail is strong enough to hold its whole body!",
+      icon: "🌴",
+      fillPercent: 87,
+    },
+    diet: {
+      favoriteFood: "Sweet Banana",
+      favoriteEmoji: "🍌",
+      wrongFoods: [
+        { name: "Hotdog", emoji: "🌭" },
+        { name: "Fish", emoji: "🐟" },
+      ],
+      happyReaction: "Ooh-ooh! Banana dance!",
+    },
+    bedtimeStory:
+      "Milo curls his long tail around a high rainforest branch and snuggles up with his troop for a peaceful jungle night.",
+    cardBg: "bg-amber-50",
+    accentColor: "text-amber-700",
+    hideSpot: { label: "Vine Swing", emoji: "🌿", top: "42%", left: "44%" },
+  },
+  {
+    id: "narwhal",
+    name: "Nari the Narwhal",
+    emoji: "🦄",
+    biomeId: "arctic",
+    tagline: "Unicorn of the Icy Sea",
+    soundText: "CLICK-WHISTLE!",
+    soundProfile: "whale",
+    narrationFact:
+      "A narwhal's famous unicorn horn is actually a giant spiral tooth that can grow as long as a grown-up person!",
+    compareToMe: {
+      title: "Magic Tusk",
+      comparison: "Spiral tooth grows up to 10 feet long!",
+      icon: "✨",
+      fillPercent: 93,
+    },
+    diet: {
+      favoriteFood: "Arctic Squid",
+      favoriteEmoji: "🦑",
+      wrongFoods: [
+        { name: "Apple", emoji: "🍎" },
+        { name: "Cake", emoji: "🍰" },
+      ],
+      happyReaction: "Splash! Magical snack!",
+    },
+    bedtimeStory:
+      "Nari glides beneath glowing green northern lights, listening to the soft crackle of Arctic ice as she drifts to sleep.",
+    cardBg: "bg-sky-50",
+    accentColor: "text-sky-700",
+    hideSpot: { label: "Aurora Pool", emoji: "❄️", top: "42%", left: "44%" },
+  },
+
+  // COZY FARM
+  {
+    id: "cow",
+    name: "Bella the Cow",
+    emoji: "🐄",
+    biomeId: "farm",
+    tagline: "Friendly Meadow Moo-er",
+    soundText: "MOOOOO!",
+    soundProfile: "growl",
+    narrationFact:
+      "Cows have best friends in their herd and get super happy when they spend time together! They also have four stomach compartments to digest grass.",
+    compareToMe: {
+      title: "Best Friends",
+      comparison: "Has 4 tummy pockets for chewing grass!",
+      icon: "🍀",
+      fillPercent: 88,
+    },
+    diet: {
+      favoriteFood: "Golden Hay",
+      favoriteEmoji: "🌾",
+      wrongFoods: [
+        { name: "Fish", emoji: "🐟" },
+        { name: "Cookie", emoji: "🍪" },
+      ],
+      happyReaction: "Mooo! So fresh and sweet!",
+    },
+    bedtimeStory:
+      "Bella settles down in a warm, soft pile of golden straw inside the red barn. Goodnight, friendly cow.",
+    cardBg: "bg-rose-50",
+    accentColor: "text-rose-700",
+    hideSpot: { label: "Red Barn", emoji: "🏡", top: "28%", left: "20%" },
+  },
+  {
+    id: "pig",
+    name: "Pippin the Piglet",
+    emoji: "🐷",
+    biomeId: "farm",
+    tagline: "Smart & Mud-Loving Piggie",
+    soundText: "OINK-OINK!",
+    soundProfile: "squeak",
+    narrationFact:
+      "Pigs are super smart—even smarter than dogs! They roll in cool mud to protect their skin from the hot sun, just like wearing sunscreen.",
+    compareToMe: {
+      title: "Super Smart",
+      comparison: "Can learn tricks and even play simple games!",
+      icon: "🧠",
+      fillPercent: 85,
+    },
+    diet: {
+      favoriteFood: "Crisp Apple",
+      favoriteEmoji: "🍎",
+      wrongFoods: [
+        { name: "Shrimp", emoji: "🦐" },
+        { name: "Ice Cream", emoji: "🍦" },
+      ],
+      happyReaction: "Oink oink! Crunchy apple!",
+    },
+    bedtimeStory:
+      "After a fun splash in the mud puddle, Pippin washes off and snuggles nose-to-nose with his piggy brothers.",
+    cardBg: "bg-pink-50",
+    accentColor: "text-pink-700",
+    hideSpot: { label: "Mud Puddle", emoji: "💦", top: "62%", left: "26%" },
+  },
+  {
+    id: "duck",
+    name: "Quackers the Duck",
+    emoji: "🦆",
+    biomeId: "farm",
+    tagline: "Waterproof Pond Paddler",
+    soundText: "QUACK-QUACK!",
+    soundProfile: "chirp",
+    narrationFact:
+      "A duck's feathers are naturally waterproof! Even when they dive underwater, the feathers underneath stay completely dry and warm.",
+    compareToMe: {
+      title: "Raincoat Feathers",
+      comparison: "Water rolls right off like a magic raincoat!",
+      icon: "☔",
+      fillPercent: 82,
+    },
+    diet: {
+      favoriteFood: "Sweet Corn",
+      favoriteEmoji: "🌽",
+      wrongFoods: [
+        { name: "Burger", emoji: "🍔" },
+        { name: "Cheese", emoji: "🧀" },
+      ],
+      happyReaction: "Quack quack! Flap flap!",
+    },
+    bedtimeStory:
+      "Quackers tucks his orange bill under a soft wing and floats gently on the quiet farm pond under the moon.",
+    cardBg: "bg-yellow-50",
+    accentColor: "text-yellow-700",
+    hideSpot: { label: "Farm Pond", emoji: "🪷", top: "26%", left: "64%" },
+  },
+  {
+    id: "horse",
+    name: "Clover the Horse",
+    emoji: "🐴",
+    biomeId: "farm",
+    tagline: "Galloping Pasture Pal",
+    soundText: "NEIGH-HEIGH!",
+    soundProfile: "trumpet",
+    narrationFact:
+      "Horses can see almost all the way around themselves because their eyes are on the sides of their head! They also love galloping in open fields.",
+    compareToMe: {
+      title: "Big Gallop",
+      comparison: "Can run faster than a city scooter!",
+      icon: "💨",
+      fillPercent: 90,
+    },
+    diet: {
+      favoriteFood: "Crunchy Carrot",
+      favoriteEmoji: "🥕",
+      wrongFoods: [
+        { name: "Hotdog", emoji: "🌭" },
+        { name: "Sushi", emoji: "🍣" },
+      ],
+      happyReaction: "Neigh! Crunch crunch!",
+    },
+    bedtimeStory:
+      "Clover rests her head gently over the wooden stall door and listens to the crickets sing goodnight.",
+    cardBg: "bg-amber-50",
+    accentColor: "text-amber-700",
+    hideSpot: { label: "Sunflower Field", emoji: "🌻", top: "60%", left: "66%" },
+  },
+
+  // DINO VALLEY
+  {
+    id: "trex",
+    name: "Rexy the T-Rex",
+    emoji: "🦖",
+    biomeId: "dino",
+    tagline: "King of Dino Valley",
+    soundText: "STOMP-ROAAAR!",
+    soundProfile: "roar",
+    narrationFact:
+      "Tyrannosaurus Rex had teeth as big as bananas! Even though its arms were tiny, they were super strong.",
+    compareToMe: {
+      title: "Banana Teeth",
+      comparison: "Teeth as long as whole bananas!",
+      icon: "🍌",
+      fillPercent: 100,
+    },
+    diet: {
+      favoriteFood: "Dino Feast",
+      favoriteEmoji: "🍖",
+      wrongFoods: [
+        { name: "Cupcake", emoji: "🧁" },
+        { name: "Strawberry", emoji: "🍓" },
+      ],
+      happyReaction: "CHOMP! T-Rex approved!",
+    },
+    bedtimeStory:
+      "Rexy lets out one tiny sleepy yawn, curls his giant tail around a warm mossy boulder, and snoozes under the stars.",
+    cardBg: "bg-orange-50",
+    accentColor: "text-orange-700",
+    hideSpot: { label: "Volcano Ridge", emoji: "🌋", top: "26%", left: "20%" },
+  },
+  {
+    id: "bronto",
+    name: "Bronto Long-Neck",
+    emoji: "🦕",
+    biomeId: "dino",
+    tagline: "Gentle Giant of the Treetops",
+    soundText: "THUMP-HUM!",
+    soundProfile: "whale",
+    narrationFact:
+      "Long-neck dinosaurs like Brachiosaurus were as tall as a 4-story apartment building! They swallowed stones to help squish up leaves in their tummy.",
+    compareToMe: {
+      title: "Sky-High Neck",
+      comparison: "As tall as a 4-story building!",
+      icon: "🏢",
+      fillPercent: 100,
+    },
+    diet: {
+      favoriteFood: "Prehistoric Fern",
+      favoriteEmoji: "🌿",
+      wrongFoods: [
+        { name: "Pizza", emoji: "🍕" },
+        { name: "Crab", emoji: "🦀" },
+      ],
+      happyReaction: "Munch! Treetop perfection!",
+    },
+    bedtimeStory:
+      "Bronto lowers his super-long neck gently onto a soft fern pillow as fireflies dance around Dino Valley.",
+    cardBg: "bg-lime-50",
+    accentColor: "text-lime-700",
+    hideSpot: { label: "Giant Ferns", emoji: "🌴", top: "24%", left: "64%" },
+  },
+  {
+    id: "mammoth",
+    name: "Manny the Mammoth",
+    emoji: "🦣",
+    biomeId: "dino",
+    tagline: "Woolly Giant with Curved Tusks",
+    soundText: "BRRR-PAWOO!",
+    soundProfile: "trumpet",
+    narrationFact:
+      "Woolly mammoths wore a super-thick shaggy fur coat to stay warm during the Ice Age! Their curved tusks helped them sweep snow away to find grass.",
+    compareToMe: {
+      title: "Shaggy Coat",
+      comparison: "Fur coat thicker than 5 winter blankets!",
+      icon: "🧥",
+      fillPercent: 95,
+    },
+    diet: {
+      favoriteFood: "Valley Grass",
+      favoriteEmoji: "🌾",
+      wrongFoods: [
+        { name: "Donut", emoji: "🍩" },
+        { name: "Fish", emoji: "🐟" },
+      ],
+      happyReaction: "Pawooo! Cozy and full!",
+    },
+    bedtimeStory:
+      "Manny fluffs up his warm woolly coat and dreams of snowy meadows while the valley grows quiet.",
+    cardBg: "bg-amber-50",
+    accentColor: "text-amber-800",
+    hideSpot: { label: "Canyon Rock", emoji: "🪨", top: "60%", left: "24%" },
+  },
+  {
+    id: "croc",
+    name: "Snap Prehistoric Croc",
+    emoji: "🐊",
+    biomeId: "dino",
+    tagline: "Armored River Lurker",
+    soundText: "SNAP-SPLASH!",
+    soundProfile: "splash",
+    narrationFact:
+      "Crocodiles lived alongside the dinosaurs and haven't changed much since! They float with just their eyes and nose peeking above the water.",
+    compareToMe: {
+      title: "Dino Survivor",
+      comparison: "Has lived on Earth since dinosaur times!",
+      icon: "🦴",
+      fillPercent: 90,
+    },
+    diet: {
+      favoriteFood: "River Fish",
+      favoriteEmoji: "🐟",
+      wrongFoods: [
+        { name: "Banana", emoji: "🍌" },
+        { name: "Pretzel", emoji: "🥨" },
+      ],
+      happyReaction: "Snap! Splash! Delicious!",
+    },
+    bedtimeStory:
+      "Snap floats peacefully in the warm dino lagoon, letting the gentle ripples rock him to sleep.",
+    cardBg: "bg-emerald-50",
+    accentColor: "text-emerald-700",
+    hideSpot: { label: "Dino Lagoon", emoji: "🪷", top: "62%", left: "66%" },
   },
 ];

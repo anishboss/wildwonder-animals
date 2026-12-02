@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Award, Lock, Star, X } from "lucide-react";
+import { Award, Lock, Printer, Star, X } from "lucide-react";
 import { ANIMALS, Animal, BIOMES } from "@/data/animals";
 
 interface PassportModalProps {
@@ -19,11 +20,14 @@ export function PassportModal({
   onClose,
   onSelectAnimal,
 }: PassportModalProps) {
+  const [explorerName, setExplorerName] = useState("Junior Explorer");
+
   if (!open) return null;
 
   const totalAnimals = ANIMALS.length;
   const discoveredCount = discoveredIds.length;
   const fedCount = fedIds.length;
+  const isJuniorUnlocked = discoveredCount >= 8;
   const isMasterExplorer = discoveredCount === totalAnimals;
 
   return (
@@ -62,22 +66,43 @@ export function PassportModal({
         </div>
 
         {/* Junior Explorer Certificate Banner */}
-        {isMasterExplorer ? (
-          <div className="mb-5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 p-4 border-2 border-amber-500 shadow-md flex items-center gap-3">
-            <Award className="w-10 h-10 text-amber-900 shrink-0" />
-            <div>
-              <p className="font-black text-amber-950 text-base">
-                🎉 Master Wildlife Explorer Unlocked!
-              </p>
-              <p className="text-xs font-bold text-amber-900">
-                You discovered every single animal across all 4 biomes!
-              </p>
+        {isJuniorUnlocked ? (
+          <div className="mb-5 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 p-4 border-2 border-amber-500 shadow-md space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <Award className="w-10 h-10 text-amber-900 shrink-0" />
+                <div>
+                  <p className="font-black text-amber-950 text-base">
+                    {isMasterExplorer
+                      ? "🎉 Master Wildlife Explorer!"
+                      : "🏅 Junior Explorer Certificate Unlocked!"}
+                  </p>
+                  <p className="text-xs font-bold text-amber-900">
+                    Awarded to <strong>{explorerName || "Junior Explorer"}</strong>{" "}
+                    for discovering {discoveredCount} of {totalAnimals} animals!
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-900 hover:bg-amber-800 text-white px-3 py-2 text-xs font-black shadow cursor-pointer shrink-0"
+              >
+                <Printer className="w-4 h-4" /> Print
+              </button>
             </div>
+            <input
+              type="text"
+              value={explorerName}
+              onChange={(e) => setExplorerName(e.target.value)}
+              placeholder="Type your name for the certificate..."
+              maxLength={28}
+              className="w-full rounded-xl border-2 border-amber-400 bg-white/90 px-3 py-1.5 text-sm font-bold text-amber-950 focus:outline-none focus:border-amber-600"
+            />
           </div>
         ) : (
           <div className="mb-5 rounded-2xl bg-white/80 border border-amber-200 p-3 text-xs font-bold text-slate-600">
-            Tap hidden animals in each biome to collect their stamps, then feed
-            them their favorite snack to earn a Gold Star!
+            Discover <strong>{8 - discoveredCount} more</strong> animals to unlock
+            your printable Junior Explorer Certificate!
           </div>
         )}
 
