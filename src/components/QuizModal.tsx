@@ -48,7 +48,7 @@ export function QuizModal({
     setRound(next);
     setStatus("idle");
     setPickedId(null);
-    playAnimalSound(next.target.soundProfile, muted);
+    playAnimalSound(next.target.soundProfile, muted, next.target.id);
   }, [round.target.id, muted]);
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export function QuizModal({
       setRound(fresh);
       setStatus("idle");
       setPickedId(null);
-      playAnimalSound(fresh.target.soundProfile, muted);
+      playAnimalSound(fresh.target.soundProfile, muted, fresh.target.id);
     }
   }, [open, muted]);
 
@@ -133,7 +133,13 @@ export function QuizModal({
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.94 }}
-            onClick={() => playAnimalSound(round.target.soundProfile, muted)}
+            onClick={() =>
+              playAnimalSound(
+                round.target.soundProfile,
+                muted,
+                round.target.id
+              )
+            }
             className="inline-flex items-center gap-2 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white px-5 py-3 text-sm font-black shadow-md cursor-pointer"
           >
             <Volume2 className="w-5 h-5" /> Play Mystery Sound!

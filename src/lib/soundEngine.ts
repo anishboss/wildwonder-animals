@@ -76,8 +76,50 @@ export function playUISound(
   }
 }
 
-export function playAnimalSound(profile: SoundProfile, muted = false) {
+const missingAudioClips = new Set<string>();
+const audioCache = new Map<string, HTMLAudioElement>();
+
+export function playAnimalSound(
+  profile: SoundProfile,
+  muted = false,
+  animalId?: string
+) {
   if (muted) return;
+
+  if (
+    animalId &&
+    typeof window !== "undefined" &&
+    !missingAudioClips.has(animalId)
+  ) {
+    let audio = audioCache.get(animalId);
+    if (!audio) {
+      audio = new Audio(`/audio/${animalId}.mp3`);
+      audio.volume = 0.85;
+      audio.addEventListener(
+        "error",
+        () => {
+          missingAudioClips.add(animalId);
+          audioCache.delete(animalId);
+          synthesizeAnimalSound(profile);
+        },
+        { once: true }
+      );
+      audioCache.set(animalId, audio);
+    }
+
+    audio.currentTime = 0;
+    audio.play().catch(() => {
+      missingAudioClips.add(animalId);
+      audioCache.delete(animalId);
+      synthesizeAnimalSound(profile);
+    });
+    return;
+  }
+
+  synthesizeAnimalSound(profile);
+}
+
+function synthesizeAnimalSound(profile: SoundProfile) {
   const ctx = getAudioContext();
   if (!ctx) return;
 

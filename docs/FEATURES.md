@@ -19,7 +19,7 @@ This document tracks every feature currently live in **WildWonder**.
 
 ## 2. Interactive Animal Discovery Card (`src/components/AnimalModal.tsx`)
 - **Tap-to-Pet:** Tapping the animal triggers a bounce animation and floating hearts.
-- **Hear Sound:** Plays a distinct Web Audio API synthesized sound (`roar`, `trumpet`, `chirp`, `whale`, `dolphin`, `ribbit`, `splash`, `growl`, `squeak`) and displays a comic speech bubble.
+- **Hear Sound:** Attempts to play real `.mp3` clips from `public/audio/<animalId>.mp3` with an instant Web Audio API synthesized fallback (`roar`, `trumpet`, `chirp`, `whale`, `dolphin`, `ribbit`, `splash`, `growl`, `squeak`) and displays a comic speech bubble.
 - **Read to Me / Bedtime Story:** Uses `window.speechSynthesis` to read facts aloud for pre-readers, or reads the calm bedtime story when **Sleepy Safari** is enabled.
 - **Compare-to-Me Meter:** Visualizes animal size/speed/superpowers against kid-relatable references (e.g., *school buses*, *cars*, *4-story buildings*).
 - **Feed Me! Mini-Game:** Kids pick from 3 food options (1 favorite + 2 silly wrong choices). Correct food awards a **Fed!** star on their Explorer Passport; wrong food triggers a playful wiggle.

@@ -57,7 +57,7 @@ export function AnimalModal({
       playUISound("lullaby", muted);
       speakText(animal.bedtimeStory, { calm: true, muted });
     } else {
-      playAnimalSound(animal.soundProfile, muted);
+      playAnimalSound(animal.soundProfile, muted, animal.id);
       speakText(`${animal.name}. ${animal.narrationFact}`, { calm: false, muted });
     }
 
