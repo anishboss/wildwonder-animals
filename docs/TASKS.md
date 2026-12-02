@@ -26,6 +26,8 @@ Use this file to track completed milestones, active improvements, and upcoming t
 - [x] **PWA Manifest & App Icon:** Added `src/app/manifest.ts` and `public/icon.svg` for home-screen installation.
 - [x] **Service Worker Offline Cache:** Added `public/sw.js` and `PwaRegister` for offline caching.
 - [x] **Sleepy Safari Bedtime Tour:** Auto-plays calm bedtime stories across the active biome's animals.
+- [x] **Interactive Coloring Studio:** Tap-to-paint SVG coloring modal for Lion, Whale, Panda, and Dino.
+- [x] **Parent Learning Digest:** Summary of discovered animals, fed animals, and explored biomes in Parent Corner.
 
 ---
 

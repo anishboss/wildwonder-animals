@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import { ShieldCheck, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { ANIMALS, BIOMES } from "@/data/animals";
 
 interface ParentalGateModalProps {
   open: boolean;
   muted: boolean;
+  discoveredIds: string[];
+  fedIds: string[];
   onToggleMute: () => void;
   onResetProgress: () => void;
   onClose: () => void;
@@ -14,6 +17,8 @@ interface ParentalGateModalProps {
 export function ParentalGateModal({
   open,
   muted,
+  discoveredIds,
+  fedIds,
   onToggleMute,
   onResetProgress,
   onClose,
@@ -98,6 +103,45 @@ export function ParentalGateModal({
               <strong>Kid-Safe Design:</strong> WildWonder has zero third-party
               ads, no external tracking, and works offline-first using your
               browser&apos;s built-in audio.
+            </div>
+
+            {/* Parent Learning Digest */}
+            <div className="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 space-y-2">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-sky-800">
+                Learning Digest
+              </p>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="rounded-xl bg-white p-2 border border-sky-100">
+                  <p className="text-lg font-black text-slate-900">
+                    {discoveredIds.length}/{ANIMALS.length}
+                  </p>
+                  <p className="text-[11px] font-bold text-slate-500">
+                    Discovered
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white p-2 border border-sky-100">
+                  <p className="text-lg font-black text-slate-900">
+                    {fedIds.length}/{ANIMALS.length}
+                  </p>
+                  <p className="text-[11px] font-bold text-slate-500">
+                    Animals Fed
+                  </p>
+                </div>
+                <div className="rounded-xl bg-white p-2 border border-sky-100">
+                  <p className="text-lg font-black text-slate-900">
+                    {
+                      BIOMES.filter((b) =>
+                        ANIMALS.some(
+                          (a) =>
+                            a.biomeId === b.id && discoveredIds.includes(a.id)
+                        )
+                      ).length
+                    }
+                    /{BIOMES.length}
+                  </p>
+                  <p className="text-[11px] font-bold text-slate-500">Biomes</p>
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center justify-between rounded-2xl border border-slate-200 p-3.5">

@@ -7,6 +7,7 @@ import {
   Dices,
   HelpCircle,
   Moon,
+  Palette,
   Search,
   ShieldCheck,
   Sparkles,
@@ -22,6 +23,7 @@ import { PassportModal } from "@/components/PassportModal";
 import { ParentalGateModal } from "@/components/ParentalGateModal";
 import { QuizModal } from "@/components/QuizModal";
 import { SearchModal } from "@/components/SearchModal";
+import { ColoringModal } from "@/components/ColoringModal";
 import { speakText, stopSpeaking } from "@/lib/soundEngine";
 
 const STORAGE_KEY = "wildwonder_progress_v1";
@@ -37,6 +39,7 @@ export default function HomePage() {
   const [parentGateOpen, setParentGateOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [coloringOpen, setColoringOpen] = useState(false);
   const [questBiomeIdx, setQuestBiomeIdx] = useState(0);
   const [tourPlaying, setTourPlaying] = useState(false);
   const [tourIndex, setTourIndex] = useState(0);
@@ -199,6 +202,14 @@ export default function HomePage() {
           >
             <HelpCircle className="w-4 h-4" />
             Sound Quiz
+          </button>
+
+          <button
+            onClick={() => setColoringOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
+          >
+            <Palette className="w-4 h-4" />
+            Color
           </button>
 
           <button
@@ -429,9 +440,17 @@ export default function HomePage() {
       <ParentalGateModal
         open={parentGateOpen}
         muted={muted}
+        discoveredIds={discoveredIds}
+        fedIds={fedIds}
         onToggleMute={() => setMuted((prev) => !prev)}
         onResetProgress={handleResetProgress}
         onClose={() => setParentGateOpen(false)}
+      />
+
+      <ColoringModal
+        open={coloringOpen}
+        muted={muted}
+        onClose={() => setColoringOpen(false)}
       />
 
       <QuizModal

@@ -53,6 +53,13 @@ This document tracks every feature currently live in **WildWonder**.
 
 ---
 
-## 7. Kid-Safe Parental Gate (`src/components/ParentalGateModal.tsx`)
+## 7. Kid-Safe Parental Gate & Learning Digest (`src/components/ParentalGateModal.tsx`)
 - Protects the **Parent Corner** behind a `7 × 4 = 28` grown-up math check.
+- Displays a **Learning Digest** (Animals Discovered, Animals Fed, and Biomes Explored).
 - Provides a global **Sound & Voice Narration** mute toggle and a **Reset Explorer Passport** action.
+
+---
+
+## 8. Interactive Coloring Studio (`src/components/ColoringModal.tsx`)
+- Tap-to-paint SVG coloring studio with 4 animal templates (**Leo Lion**, **Bloo Whale**, **Pippa Panda**, **Bronto Dino**).
+- Includes an 8-color kid-friendly palette, background sky painting, and a **Clear** button.
