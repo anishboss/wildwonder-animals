@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🦁 WildWonder — Kids Animal Explorer
 
-## Getting Started
+**WildWonder** is an interactive, curiosity-driven animal discovery web & mobile-ready app designed for children ages **3–8**. Instead of static flashcards, kids explore **Living Biomes**, hear synthesized animal sounds and voice narration, compare animal sizes to everyday objects, feed friendly creatures, play the **Sound Detective Quiz**, and wind down with **Sleepy Safari** bedtime stories.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Key Highlights
+
+- **6 Living Biomes & 28 Animals:** Sunny Savanna, Deep Ocean, Rainforest, Sparkling Arctic, Cozy Farm, and Dino Valley.
+- **Zero-Reading-Required Audio:** Built-in Web Audio API sound effects + Web Speech API friendly narration.
+- **Playful Learning:** *Compare-to-Me* size/speed meters, *Feed Me!* interactive snack game, *Sound Detective* quiz, and *Surprise Me!* randomizer.
+- **Sleepy Safari Mode:** Calming night palette and gentle bedtime animal stories for parent-friendly wind-down time.
+- **Explorer Passport & Certificate:** Tracks discovered & fed animals in `localStorage` and unlocks a customizable, printable Junior Explorer Certificate.
+- **Kid-Safe & Offline-First:** Zero third-party ads, no external tracking, and a `7 × 4` Parental Gate protecting Parent Settings.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16 (App Router, TypeScript)
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Audio & Voice:** Web Audio API (`src/lib/soundEngine.ts`) + Browser `speechSynthesis`
+
+---
+
+## 📁 Project Structure
+
+```text
+wildwonder-animals/
+├── docs/
+│   ├── FEATURES.md          # Detailed documentation of implemented features
+│   ├── TASKS.md             # Actionable task & improvement tracker
+│   └── ROADMAP.md           # Upcoming improvements & top-downloads growth plan
+├── src/
+│   ├── app/
+│   │   ├── globals.css      # Global styles & theme
+│   │   ├── layout.tsx       # Root metadata & layout
+│   │   └── page.tsx         # Main WildWonder app shell & state
+│   ├── components/
+│   │   ├── AnimalModal.tsx      # 3-in-1 animal card (sound, facts, Compare-to-Me, Feed Me)
+│   │   ├── BiomeExplorer.tsx    # Interactive biome stage & animal spots
+│   │   ├── ParentalGateModal.tsx# Grown-ups math gate & settings
+│   │   ├── PassportModal.tsx    # Sticker passport & printable certificate
+│   │   ├── QuizModal.tsx        # Sound Detective quiz game
+│   │   └── TopBar.tsx           # Header navigation component
+│   ├── data/
+│   │   └── animals.ts       # 6 Biomes & 28 Animals dataset
+│   └── lib/
+│       └── soundEngine.ts   # Synthesized animal sounds & speech narration
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Run Locally
+```bash
+npm install
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+### Production Build
+```bash
+npx next build --webpack
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📚 Project Tracking Docs
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **[Features Guide](docs/FEATURES.md)** — Full breakdown of all current features and how they work.
+- **[Tasks & Backlog](docs/TASKS.md)** — Checklist of completed work, bug fixes, and upcoming improvements.
+- **[Product Roadmap](docs/ROADMAP.md)** — Future viral features, ASO strategy, and mobile app store launch plan.
