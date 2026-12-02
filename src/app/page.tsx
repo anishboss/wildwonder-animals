@@ -1,69 +1,275 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import {
+  BookOpen,
+  Moon,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { ANIMALS, Animal, BIOMES, BiomeId } from "@/data/animals";
+import { BiomeExplorer } from "@/components/BiomeExplorer";
+import { AnimalModal } from "@/components/AnimalModal";
+import { PassportModal } from "@/components/PassportModal";
+import { ParentalGateModal } from "@/components/ParentalGateModal";
+
+const STORAGE_KEY = "wildwonder_progress_v1";
+
+export default function HomePage() {
+  const [activeBiomeId, setActiveBiomeId] = useState<BiomeId>("savanna");
+  const [selectedAnimal, setSelectedAnimal] = useState<Animal | null>(null);
+  const [discoveredIds, setDiscoveredIds] = useState<string[]>([]);
+  const [fedIds, setFedIds] = useState<string[]>([]);
+  const [sleepyMode, setSleepyMode] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [passportOpen, setPassportOpen] = useState(false);
+  const [parentGateOpen, setParentGateOpen] = useState(false);
+
+  // Load saved Explorer Passport progress
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          discoveredIds?: string[];
+          fedIds?: string[];
+        };
+        if (Array.isArray(parsed.discoveredIds)) {
+          setDiscoveredIds(parsed.discoveredIds);
+        }
+        if (Array.isArray(parsed.fedIds)) {
+          setFedIds(parsed.fedIds);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  // Persist progress
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ discoveredIds, fedIds })
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [discoveredIds, fedIds]);
+
+  const activeBiome =
+    BIOMES.find((b) => b.id === activeBiomeId) ?? BIOMES[0];
+  const biomeAnimals = ANIMALS.filter((a) => a.biomeId === activeBiome.id);
+
+  const handleSelectAnimal = (animal: Animal) => {
+    setSelectedAnimal(animal);
+    setDiscoveredIds((prev) =>
+      prev.includes(animal.id) ? prev : [...prev, animal.id]
+    );
+  };
+
+  const handleFeedSuccess = (animalId: string) => {
+    setFedIds((prev) =>
+      prev.includes(animalId) ? prev : [...prev, animalId]
+    );
+  };
+
+  const handleResetProgress = () => {
+    setDiscoveredIds([]);
+    setFedIds([]);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div
+      className={`min-h-screen transition-colors duration-700 ${
+        sleepyMode
+          ? "bg-slate-950 text-indigo-50"
+          : "bg-gradient-to-b from-sky-50 via-amber-50/40 to-emerald-50 text-slate-900"
+      }`}
+    >
+      {/* Header */}
+      <header className="max-w-5xl mx-auto px-4 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-md">
+            🦁
+          </div>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight leading-none">
+              WildWonder
+            </h1>
+            <p
+              className={`text-xs font-bold ${
+                sleepyMode ? "text-indigo-300" : "text-slate-500"
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Kids Animal Explorer
+            </p>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Action Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setPassportOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <BookOpen className="w-4 h-4" />
+            Passport ({discoveredIds.length}/{ANIMALS.length})
+          </button>
+
+          <button
+            onClick={() => setSleepyMode((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer ${
+              sleepyMode
+                ? "bg-indigo-600 text-white hover:bg-indigo-500"
+                : "bg-indigo-100 text-indigo-900 hover:bg-indigo-200"
+            }`}
+            title="Toggle Sleepy Safari Bedtime Mode"
           >
-            Documentation
-          </a>
+            {sleepyMode ? (
+              <>
+                <Sun className="w-4 h-4 text-amber-300" /> Day Mode
+              </>
+            ) : (
+              <>
+                <Moon className="w-4 h-4" /> Sleepy Safari
+              </>
+            )}
+          </button>
+
+          <button
+            onClick={() => setMuted((prev) => !prev)}
+            className={`rounded-2xl p-2 shadow-sm transition cursor-pointer ${
+              sleepyMode
+                ? "bg-slate-800 text-indigo-100 hover:bg-slate-700"
+                : "bg-white text-slate-700 hover:bg-slate-100"
+            }`}
+            aria-label={muted ? "Unmute sound" : "Mute sound"}
+            title={muted ? "Unmute sound" : "Mute sound"}
+          >
+            {muted ? (
+              <VolumeX className="w-5 h-5 text-rose-500" />
+            ) : (
+              <Volume2 className="w-5 h-5" />
+            )}
+          </button>
+
+          <button
+            onClick={() => setParentGateOpen(true)}
+            className={`inline-flex items-center gap-1 rounded-2xl px-3 py-2 text-xs font-extrabold shadow-sm transition cursor-pointer ${
+              sleepyMode
+                ? "bg-slate-800 text-indigo-200 hover:bg-slate-700"
+                : "bg-white text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            <ShieldCheck className="w-4 h-4 text-emerald-500" /> Grown-ups
+          </button>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-5xl mx-auto px-4 pb-10 space-y-5">
+        {/* Biome Selector Tabs */}
+        <div className="flex gap-2.5 overflow-x-auto pb-1">
+          {BIOMES.map((biome) => {
+            const isActive = biome.id === activeBiomeId;
+            return (
+              <button
+                key={biome.id}
+                onClick={() => setActiveBiomeId(biome.id)}
+                className={`flex items-center gap-2 shrink-0 rounded-2xl px-4 py-2.5 text-sm font-black transition cursor-pointer border-2 ${
+                  isActive
+                    ? "bg-slate-900 text-white border-slate-900 shadow-md scale-[1.02]"
+                    : sleepyMode
+                    ? "bg-slate-900/60 text-indigo-200 border-indigo-800 hover:bg-slate-800"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-amber-300"
+                }`}
+              >
+                <span className="text-xl">{biome.emoji}</span>
+                <span>{biome.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Living Biome Explorer */}
+        <BiomeExplorer
+          biomes={BIOMES}
+          activeBiome={activeBiome}
+          onSelectBiome={setActiveBiomeId}
+          animals={ANIMALS}
+          discoveredIds={discoveredIds}
+          fedIds={fedIds}
+          sleepyMode={sleepyMode}
+          onSelectAnimal={handleSelectAnimal}
+        />
+
+        {/* Kid-Friendly Bottom Quest Bar */}
+        <div
+          className={`rounded-3xl p-4 border-2 flex flex-col sm:flex-row items-center justify-between gap-3 ${
+            sleepyMode
+              ? "bg-indigo-950/70 border-indigo-800"
+              : "bg-white border-amber-200 shadow-sm"
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <Sparkles className="w-5 h-5 text-amber-500 shrink-0" />
+            <p className="text-sm font-bold">
+              {sleepyMode
+                ? "Sleepy Safari is on! Tap any animal for a calm bedtime story."
+                : "Tap an animal in the scene to hear its sound, compare its size, and feed it!"}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {biomeAnimals.map((animal) => (
+              <button
+                key={animal.id}
+                onClick={() => handleSelectAnimal(animal)}
+                className={`w-10 h-10 rounded-full flex items-center justify-center text-xl border-2 transition hover:scale-110 cursor-pointer ${
+                  discoveredIds.includes(animal.id)
+                    ? "bg-amber-100 border-amber-400"
+                    : sleepyMode
+                    ? "bg-slate-800 border-slate-700"
+                    : "bg-slate-100 border-slate-200"
+                }`}
+                title={animal.name}
+              >
+                {animal.emoji}
+              </button>
+            ))}
+          </div>
         </div>
       </main>
+
+      {/* Modals */}
+      <AnimalModal
+        animal={selectedAnimal}
+        muted={muted}
+        sleepyMode={sleepyMode}
+        isFed={selectedAnimal ? fedIds.includes(selectedAnimal.id) : false}
+        onClose={() => setSelectedAnimal(null)}
+        onFeedAnimal={handleFeedSuccess}
+      />
+
+      <PassportModal
+        open={passportOpen}
+        discoveredIds={discoveredIds}
+        fedIds={fedIds}
+        onClose={() => setPassportOpen(false)}
+        onSelectAnimal={handleSelectAnimal}
+      />
+
+      <ParentalGateModal
+        open={parentGateOpen}
+        muted={muted}
+        onToggleMute={() => setMuted((prev) => !prev)}
+        onResetProgress={handleResetProgress}
+        onClose={() => setParentGateOpen(false)}
+      />
     </div>
   );
 }
