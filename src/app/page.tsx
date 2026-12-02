@@ -3,12 +3,15 @@
 import { useEffect, useState } from "react";
 import {
   BookOpen,
+  Compass,
   Dices,
   HelpCircle,
   Moon,
+  Search,
   ShieldCheck,
   Sparkles,
   Sun,
+  Trophy,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -18,6 +21,7 @@ import { AnimalModal } from "@/components/AnimalModal";
 import { PassportModal } from "@/components/PassportModal";
 import { ParentalGateModal } from "@/components/ParentalGateModal";
 import { QuizModal } from "@/components/QuizModal";
+import { SearchModal } from "@/components/SearchModal";
 
 const STORAGE_KEY = "wildwonder_progress_v1";
 
@@ -31,6 +35,12 @@ export default function HomePage() {
   const [passportOpen, setPassportOpen] = useState(false);
   const [parentGateOpen, setParentGateOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [questBiomeIdx, setQuestBiomeIdx] = useState(0);
+
+  useEffect(() => {
+    setQuestBiomeIdx(new Date().getDate() % BIOMES.length);
+  }, []);
 
   // Load saved Explorer Passport progress
   useEffect(() => {
@@ -132,6 +142,14 @@ export default function HomePage() {
         {/* Action Pills */}
         <div className="flex flex-wrap items-center gap-2">
           <button
+            onClick={() => setSearchOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
+          >
+            <Search className="w-4 h-4" />
+            Find
+          </button>
+
+          <button
             onClick={handleSurpriseMe}
             className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
           >
@@ -207,6 +225,57 @@ export default function HomePage() {
 
       {/* Main Content */}
       <main className="max-w-5xl mx-auto px-4 pb-10 space-y-5">
+        {/* Daily Explorer Quest Banner */}
+        {(() => {
+          const questBiome = BIOMES[questBiomeIdx] ?? BIOMES[0];
+          const questAnimals = ANIMALS.filter(
+            (a) => a.biomeId === questBiome.id
+          );
+          const questDoneCount = questAnimals.filter((a) =>
+            discoveredIds.includes(a.id)
+          ).length;
+          const questTarget = Math.min(3, questAnimals.length);
+          const questComplete = questDoneCount >= questTarget;
+
+          return (
+            <div
+              className={`rounded-2xl px-4 py-2.5 border-2 flex flex-wrap items-center justify-between gap-2 ${
+                sleepyMode
+                  ? "bg-indigo-950/70 border-indigo-800 text-indigo-100"
+                  : questComplete
+                  ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+                  : "bg-white/90 border-amber-200 text-slate-800 shadow-sm"
+              }`}
+            >
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+                {questComplete ? (
+                  <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
+                ) : (
+                  <Compass className="w-4 h-4 text-sky-500 shrink-0" />
+                )}
+                <span>
+                  {questComplete
+                    ? `Daily Quest Complete! You explored ${questBiome.name}!`
+                    : `Today's Quest: Discover ${questTarget} friends in ${questBiome.name} ${questBiome.emoji}`}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-amber-100 text-amber-900 px-2.5 py-0.5 text-xs font-black">
+                  {Math.min(questDoneCount, questTarget)}/{questTarget}
+                </span>
+                {!questComplete && activeBiomeId !== questBiome.id && (
+                  <button
+                    onClick={() => setActiveBiomeId(questBiome.id)}
+                    className="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1 text-xs font-extrabold cursor-pointer"
+                  >
+                    Go →
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })()}
+
         {/* Biome Selector Tabs */}
         <div className="flex gap-2.5 overflow-x-auto pb-1">
           {BIOMES.map((biome) => {
@@ -310,6 +379,17 @@ export default function HomePage() {
         muted={muted}
         onClose={() => setQuizOpen(false)}
         onDiscoverAnimal={handleDiscoverFromQuiz}
+      />
+
+      <SearchModal
+        open={searchOpen}
+        discoveredIds={discoveredIds}
+        fedIds={fedIds}
+        onClose={() => setSearchOpen(false)}
+        onSelectAnimal={(animal) => {
+          setActiveBiomeId(animal.biomeId);
+          handleSelectAnimal(animal);
+        }}
       />
     </div>
   );

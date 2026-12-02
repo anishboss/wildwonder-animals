@@ -21,9 +21,10 @@ Use this file to track completed milestones, active improvements, and upcoming t
 ## 🟡 Next Up (High-Impact Improvements)
 - [ ] **Custom Illustrated SVG / Lottie Animal Mascots:** Replace or pair emoji characters with custom SVG/Lottie animations (blinking eyes, wagging tails, flapping wings).
 - [ ] **Real Animal Audio Clips + Fallback:** Bundle crisp, compressed `.mp3`/`.ogg` real animal sounds with Web Audio API as instant offline fallback.
-- [ ] **Search & Filter Bar (Grown-up / Older Kid Mode):** Quick search by animal name or diet (`Herbivore`, `Carnivore`, `Omnivore`).
-- [ ] **Daily Quest Banner:** Add a rotating daily mission (e.g., *"Feed 3 Ocean Friends today!"*) with a bonus sticker reward.
-- [ ] **Offline PWA Support:** Add `manifest.json`, app icons, and a service worker so the app installs on home screens and works in airplane mode.
+- [x] **Search & Filter Bar (Animal Finder):** Quick search by animal name or diet (`Herbivore`, `Carnivore`, `Omnivore`).
+- [x] **Daily Quest Banner:** Rotating daily mission with live progress and quick-jump button.
+- [x] **PWA Manifest & App Icon:** Added `src/app/manifest.ts` and `public/icon.svg` for home-screen installation.
+- [ ] **Service Worker Offline Cache:** Add service worker for full airplane-mode caching.
 
 ---
 
