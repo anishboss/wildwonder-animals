@@ -63,3 +63,8 @@ This document tracks every feature currently live in **WildWonder**.
 ## 8. Interactive Coloring Studio (`src/components/ColoringModal.tsx`)
 - Tap-to-paint SVG coloring studio with 4 animal templates (**Leo Lion**, **Bloo Whale**, **Pippa Panda**, **Bronto Dino**).
 - Includes an 8-color kid-friendly palette, background sky painting, and a **Clear** button.
+
+---
+
+## 9. Explorer Card Maker (`src/components/PhotoFrameModal.tsx`)
+- Kids pick any discovered animal, enter their name, choose from 4 colorful frame styles (**Sunny Gold**, **Ocean Wave**, **Jungle Leaf**, **Starry Night**), and save a **PNG Keepsake Card** rendered offline on HTML5 Canvas.

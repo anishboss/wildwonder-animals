@@ -28,6 +28,7 @@ Use this file to track completed milestones, active improvements, and upcoming t
 - [x] **Sleepy Safari Bedtime Tour:** Auto-plays calm bedtime stories across the active biome's animals.
 - [x] **Interactive Coloring Studio:** Tap-to-paint SVG coloring modal for Lion, Whale, Panda, and Dino.
 - [x] **Parent Learning Digest:** Summary of discovered animals, fed animals, and explored biomes in Parent Corner.
+- [x] **Explorer Card Maker:** Offline HTML5 Canvas PNG keepsake card creator with custom name and frame themes.
 
 ---
 

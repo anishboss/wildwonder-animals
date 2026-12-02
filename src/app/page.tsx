@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
+  Camera,
   Compass,
   Dices,
   HelpCircle,
@@ -24,6 +25,7 @@ import { ParentalGateModal } from "@/components/ParentalGateModal";
 import { QuizModal } from "@/components/QuizModal";
 import { SearchModal } from "@/components/SearchModal";
 import { ColoringModal } from "@/components/ColoringModal";
+import { PhotoFrameModal } from "@/components/PhotoFrameModal";
 import { speakText, stopSpeaking } from "@/lib/soundEngine";
 
 const STORAGE_KEY = "wildwonder_progress_v1";
@@ -40,6 +42,7 @@ export default function HomePage() {
   const [quizOpen, setQuizOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [coloringOpen, setColoringOpen] = useState(false);
+  const [cardOpen, setCardOpen] = useState(false);
   const [questBiomeIdx, setQuestBiomeIdx] = useState(0);
   const [tourPlaying, setTourPlaying] = useState(false);
   const [tourIndex, setTourIndex] = useState(0);
@@ -213,6 +216,14 @@ export default function HomePage() {
           >
             <Palette className="w-4 h-4" />
             Color
+          </button>
+
+          <button
+            onClick={() => setCardOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2 text-xs sm:text-sm font-black shadow-sm transition cursor-pointer"
+          >
+            <Camera className="w-4 h-4" />
+            Card
           </button>
 
           <button
@@ -454,6 +465,13 @@ export default function HomePage() {
         open={coloringOpen}
         muted={muted}
         onClose={() => setColoringOpen(false)}
+      />
+
+      <PhotoFrameModal
+        open={cardOpen}
+        discoveredIds={discoveredIds}
+        muted={muted}
+        onClose={() => setCardOpen(false)}
       />
 
       <QuizModal
